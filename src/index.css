@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* White, Pale/Light Lavender, Soft Purple & Deep Plum Palette */
+  --color-canvas: #ffffff;
+  --color-pale-lavender: #f6f2fb;
+  --color-light-lavender: #ebe3f7;
+  --color-soft-purple: #9b72cf;
+  --color-deep-plum: #3b1954;
+  --color-deep-plum-dark: #2a103d;
+  --color-ink: #1a181f;
+  --color-ink-muted: #595463;
+  --color-border-grey: #e6e3ec;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: var(--color-canvas);
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+.font-heading {
+  font-family: var(--font-display);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
