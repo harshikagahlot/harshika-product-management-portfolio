@@ -18,7 +18,22 @@ export const EXTERNAL_LINKS = {
 };
 
 export const SPOTIFY_PROBLEM_STATEMENT =
-  'Spotify users seeking music that matches their current mood may struggle to discover unfamiliar, relevant songs because recommendations can feel repetitive or fail to match their expectations.';
+  "Finding music that matches a specific mood isn't always easy when users don't know what to search for.";
+
+export const SPOTIFY_SUPPORTING_TEXT =
+  "This is an independent product study based on three exploratory interviews and my own exploration of Spotify, YouTube Music and Apple Music. I wanted to understand why finding music for a particular mood can sometimes feel difficult, especially when you don't have a specific song or artist in mind.";
+
+export const SPOTIFY_HYPOTHESIS =
+  'An optional AI music discovery assistant where listeners can describe what they want to hear in their own words, get song suggestions, and refine them through follow-up prompts.';
+
+export const SPOTIFY_PRIMARY_METRIC =
+  'Percentage of assistant sessions in which at least one recommended song is played.';
+
+export interface SpotifyCardSection {
+  heading: string;
+  paragraphs?: string[];
+  bullets?: string[];
+}
 
 export interface SpotifyCardDetail {
   id: string;
@@ -26,185 +41,259 @@ export interface SpotifyCardDetail {
   title: string;
   shortDescription: string;
   tone: 'pale' | 'light' | 'softPurple' | 'plum';
-  question: string;
-  evidence: string;
-  learned: string;
-  decision: string;
-  rationale: string;
-  alternativesAndLimits: string;
-  journeySteps?: { step: string; detail: string }[];
-  honestyNote?: string;
+  sections: SpotifyCardSection[];
+  notionNote: string;
+  notionUrl?: string;
 }
 
 export const SPOTIFY_CASE_CARDS: SpotifyCardDetail[] = [
   {
     id: 'user-research',
     number: '01',
-    title: 'User Research',
-    shortDescription: 'Three exploratory interviews, listening habits, and observed friction.',
+    title: 'What does music discovery look like for different listeners?',
+    shortDescription:
+      'I spoke to three people to understand their listening habits, how they discover music, and what they expect from the platforms they use.',
     tone: 'pale',
-    question:
-      'How do listeners look for music when they want unfamiliar tracks that fit a specific current mood?',
-    evidence:
-      'Conducted three exploratory user interviews focused on real listening habits, playlist/radio browsing, and how participants react when recommendations miss the mark.',
-    learned:
-      'Participants described turning to music around situational moods or activities, and noted frustration when algorithmic mixes felt repetitive or mismatched their expectations.',
-    decision:
-      'Treated the three interviews strictly as directional qualitative evidence to frame hypotheses rather than claiming universal user behaviour.',
-    rationale:
-      'Three conversations can reveal real friction worth probing, but cannot validate market prevalence or statistical patterns.',
-    alternativesAndLimits:
-      'Granular verbatim interview transcripts and session logs are not included here; specific quotes can be added from raw notes without fabricating them.',
-    honestyNote:
-      'Exploratory sample: 3 user interviews only—presented honestly as early qualitative inquiry, not proof of a universal Spotify problem.',
+    sections: [
+      {
+        heading: 'What I wanted to understand',
+        paragraphs: [
+          "How do people find music when they have a particular mood in mind but don't know exactly what to search for?",
+        ],
+      },
+      {
+        heading: 'What I heard and noticed',
+        bullets: [
+          "One participant liked YouTube Music's visible mood categories, playlists and similar-vibe suggestions.",
+          "Another participant was more concerned about Spotify's subscription cost and advertisements than music discovery.",
+          "One participant noticed that Spotify's homepage often showed familiar playlists and usually went back to playlists they already knew.",
+        ],
+      },
+      {
+        heading: 'What I took away',
+        paragraphs: [
+          "I realised that music discovery doesn't mean the same thing to everyone. Mood-based discovery seemed interesting to some listeners, but it wasn't everyone's main concern.",
+        ],
+      },
+      {
+        heading: 'A limitation I want to be clear about',
+        paragraphs: [
+          'Three interviews are not enough to say that this is a problem for all Spotify users. These conversations helped me explore the idea, not prove it.',
+        ],
+      },
+    ],
+    notionNote: 'Detailed interview notes live on the dedicated Notion page (Notion URL pending upload).',
   },
   {
     id: 'understanding-problem',
     number: '02',
-    title: 'Understanding the Problem',
-    shortDescription: 'Patterns, product context, and defining the core discovery gap.',
+    title: 'From observations to a problem worth exploring',
+    shortDescription:
+      'It started with something I experienced myself: knowing what kind of music I wanted, but not knowing how to search for it.',
     tone: 'pale',
-    question:
-      'Where exactly does mood-led discovery break down in an already vast music catalog?',
-    evidence:
-      'Examined existing Spotify discovery surfaces (personalised mixes, editorial mood playlists, radio, autoplay) alongside the three interview observations.',
-    learned:
-      'The breakdown happens at intent translation and unfamiliarity risk: listeners know how they feel, yet preset genre/mood labels leave them guessing whether an unfamiliar queue fits.',
-    decision:
-      'Scoped the working problem statement narrowly around mood-matched, unfamiliar discovery rather than claiming Spotify recommendations fail broadly.',
-    rationale:
-      'A focused problem statement keeps solution thinking accountable to a specific moment instead of drifting into vague personalisation goals.',
-    alternativesAndLimits:
-      'Considered framing the problem around general playlist fatigue, but narrowed it to unfamiliar mood discovery where repetition hurts exploration most.',
-  },
-  {
-    id: 'user-insights',
-    number: '03',
-    title: 'User Insights',
-    shortDescription: 'What emerged from observations and what surprised me.',
-    tone: 'light',
-    question:
-      'Why do listeners abandon unfamiliar recommendations and return to familiar playlists?',
-    evidence:
-      'Synthesised observations across listening context, exploration effort, and expectation mismatch from the exploratory interviews.',
-    learned:
-      'What stood out was the fallback loop: when an unfamiliar queue misses early, listeners revert to known comfort playlists rather than spending effort hunting through more playlists.',
-    decision:
-      'Separated observed behaviour from inferred insights and untested assumptions so downstream ideas stayed transparent.',
-    rationale:
-      'Conflating an early interpretation with a proven fact leads to over-confident product bets.',
-    alternativesAndLimits:
-      'Participants differed in how much effort they tolerate when browsing; broader survey or behavioural telemetry would be needed to quantify this split.',
-  },
-  {
-    id: 'opportunity-areas',
-    number: '04',
-    title: 'Opportunity Areas',
-    shortDescription: 'Where the discovery experience could improve across the journey.',
-    tone: 'light',
-    question:
-      'Which parts of the discovery journey offer the highest leverage to reduce mismatch and repetition?',
-    evidence:
-      'Reviewed Spotify alongside YouTube Music and Apple Music discovery flows to spot what existing tools handle well versus where friction remains.',
-    learned:
-      'Existing platforms excel at one-tap mixes and curated playlists, yet none make it effortless to express a nuanced mood in plain words and steer unfamiliar suggestions mid-session.',
-    decision:
-      'Prioritised three connected opportunity levers: low-friction mood expression, transparent track-fit context, and iterative refinement.',
-    rationale:
-      'Addressing intent capture without explanation or steering would still leave listeners guessing why an unfamiliar track was chosen.',
-    alternativesAndLimits:
-      'Detailed competitive benchmark screenshots and side-by-side feature tables can be attached as the comparative audit is expanded.',
-  },
-  {
-    id: 'solution-exploration',
-    number: '05',
-    title: 'Solution Exploration',
-    shortDescription: 'Proposed AI music discovery assistant concept and user journey.',
-    tone: 'softPurple',
-    question:
-      'How might an optional conversational layer help listeners discover unfamiliar songs that match their mood?',
-    evidence:
-      'Mapped the three opportunity levers into a proposed AI music discovery assistant concept—explicitly framed as a product hypothesis.',
-    learned:
-      'Natural-language mood input only builds trust when paired with concise "why this fits" rationale and immediate play, save, and refinement controls.',
-    decision:
-      'Designed the proposed experience around a three-step loop: describe mood/energy -> review unfamiliar tracks with brief rationale -> play, save, or steer direction.',
-    rationale:
-      'Keeping the assistant lightweight and playback-first avoids turning a music app into a distracting chatbot.',
-    alternativesAndLimits:
-      'Weighed static multi-tag mood filters against free-text prompts; starter prompt chips were included to prevent blank-page typing friction.',
-    journeySteps: [
-      { step: '01. Describe mood', detail: 'Plain-language prompt or quick starter mood chip' },
-      { step: '02. Understand fit', detail: 'Unfamiliar recommendations with brief rationale' },
-      { step: '03. Play, save, refine', detail: 'Listen immediately or adjust direction mid-session' },
+    sections: [
+      {
+        heading: 'Where the idea came from',
+        bullets: [
+          'Sometimes I know the mood or feeling I want from music, but I struggle to turn that feeling into a search query.',
+          'When I spoke to my sister about it, I found that she could relate to the experience too.',
+          "I also came across YouTube Music's AI discovery feature, which made me curious about whether this kind of interaction could help.",
+        ],
+      },
+      {
+        heading: 'The problem I wanted to explore',
+        paragraphs: [
+          '"Finding music that matches a specific mood isn\'t always easy when users don\'t know what to search for."',
+        ],
+      },
+      {
+        heading: 'Questions that came to my mind',
+        bullets: [
+          'What if people could simply describe the kind of music they have in mind?',
+          'Could they explain a combination of moods instead of selecting one fixed category?',
+          'Could AI make this part of music discovery easier?',
+        ],
+      },
+      {
+        heading: "What I haven't established yet",
+        paragraphs: [
+          'My own experience and informal conversations gave me a starting point. I still need more research to understand how common this problem is and how much it affects listeners.',
+        ],
+      },
     ],
-    honestyNote:
-      'Concept status: Proposed solution hypothesis—not a launched or validated Spotify feature.',
+    notionNote: 'Dedicated Notion page for full problem exploration notes (Notion URL pending upload).',
   },
   {
-    id: 'mvp-prioritisation',
-    number: '06',
-    title: 'MVP and Prioritisation',
-    shortDescription: 'What belongs in version one, what waits, and the trade-offs.',
+    id: 'competitive-investigation',
+    number: '03',
+    title: 'What do other music platforms do differently?',
+    shortDescription:
+      'I looked at Spotify, YouTube Music and Apple Music to see how they approach music discovery. I also tried some of their features myself.',
+    tone: 'light',
+    sections: [
+      {
+        heading: 'Spotify',
+        bullets: [
+          'I noticed that similar playlists often appeared on my homepage.',
+          'Personally, I found myself using Search and Library more often.',
+        ],
+      },
+      {
+        heading: 'YouTube Music',
+        bullets: [
+          'I explored its mood categories, playlists and similar-vibe suggestions.',
+          'I tried its AI music prompt feature more than once.',
+          'I found that it could understand the mood I described and suggest songs that matched it.',
+          "But there was something I didn't expect: many of the suggested songs were already familiar to me or songs I had heard before.",
+          'Its follow-up suggestions also gave me ways to explore related moods, genres and artists.',
+        ],
+      },
+      {
+        heading: 'Apple Music',
+        bullets: [
+          'I tried searching for relaxing music and explored peaceful music, beats and spa stations.',
+          "The initial results weren't quite what I had in mind.",
+        ],
+      },
+      {
+        heading: 'What I started thinking about',
+        paragraphs: [
+          'I realised that matching the mood is only one part of music discovery. The recommendations also need to give listeners something they actually want to discover.',
+          'The YouTube Music experiment made me think about the difference between getting the mood right and helping someone find something new.',
+        ],
+      },
+    ],
+    notionNote: 'Detailed prompts, screenshots and experiment notes live in the existing Notion page (Notion URL pending upload).',
+  },
+  {
+    id: 'opportunity-definition',
+    number: '04',
+    title: 'Helping listeners find the words for the music they want',
+    shortDescription:
+      'I wanted to explore whether people could describe the music they imagined instead of having to know what to type into a traditional search bar.',
     tone: 'softPurple',
-    question:
-      'What is the smallest first version capable of testing whether listeners actually find the assistant useful?',
-    evidence:
-      'Evaluated candidate capabilities against user value, implementation complexity, and time-to-signal.',
-    learned:
-      'Many extra ideas (persistent AI personas, social mood rooms, granular BPM sliders) add complexity without testing the core intent-and-trust hypothesis.',
-    decision:
-      'Included mood input (with quick starters), unfamiliar-track recommendations with short fit notes, and play/save/refine actions in v1; postponed long-term memory and social sharing.',
-    rationale:
-      'Shipping a tight single-session loop isolates whether mood prompting + explanations drive real listening before investing in deeper personalisation.',
-    alternativesAndLimits:
-      'Trade-off: Deferring cross-session memory limits early continuity for returning users, in exchange for faster validation and simpler UI.',
+    sections: [
+      {
+        heading: 'The main opportunity I saw',
+        bullets: [
+          'Let listeners describe the mood, energy and feeling they want in everyday language.',
+          'Make it easier to search without knowing a song name, artist or genre.',
+          'Give people a useful starting point even when their musical intention is difficult to put into words.',
+        ],
+      },
+      {
+        heading: 'Something else I noticed',
+        paragraphs: [
+          'There could also be an opportunity to help listeners explore beyond songs and playlists they already know.',
+        ],
+      },
+      {
+        heading: 'What I decided to focus on',
+        paragraphs: [
+          'I wanted to focus on helping people describe what they want to hear and get relevant recommendations. Discovering unfamiliar songs would be an additional benefit, rather than the main problem I was trying to solve.',
+        ],
+      },
+      {
+        heading: 'Questions I still have',
+        bullets: [
+          'Would people actually find this easier than regular search?',
+          'Would the suggestions feel personal and relevant?',
+          "Would this add enough value beyond Spotify's existing discovery features?",
+        ],
+      },
+    ],
+    notionNote: 'Dedicated Notion page for opportunity exploration notes (Notion URL pending upload).',
   },
   {
-    id: 'success-metrics',
-    number: '07',
-    title: 'Success Metrics',
-    shortDescription: 'Primary metric, supporting signals, and feedback-driven iteration.',
-    tone: 'plum',
-    question:
-      'How would I evaluate whether the proposed AI assistant actually delivers useful music discovery?',
-    evidence:
-      'Defined an evaluation framework linking session-level listener behaviour to product utility and friction guardrails.',
-    learned:
-      'Prompting alone can look busy without creating value; meaningful evaluation must track whether users actually play and keep what was suggested.',
-    decision:
-      'Selected a primary success metric: the percentage of assistant sessions in which at least one recommended song is played—paired with saves, return usage, and skip/time-to-play guardrails.',
-    rationale:
-      'Playing at least one recommended track directly captures relevance and willingness to give unfamiliar music a real listen.',
-    alternativesAndLimits:
-      'Proposed evaluation criteria only—no simulated percentages or observed business outcomes are claimed. Qualitative follow-up feedback would pair with metrics to refine prompt helpers.',
-    honestyNote:
-      'Evaluation note: Metrics reflect proposed experiment criteria, not measured Spotify performance.',
+    id: 'solution-thinking',
+    number: '05',
+    title: 'Why I chose a conversational AI experience',
+    shortDescription:
+      'I wanted people to describe the music they had in mind in their own words, rather than selecting from fixed mood categories.',
+    tone: 'softPurple',
+    sections: [
+      {
+        heading: 'Why I leaned towards a conversational experience',
+        paragraphs: [
+          'I think music preferences can be a combination of different things. Someone might want something calm, a little romantic, but still with a beat. Choosing just one mood might not capture what they mean.',
+        ],
+      },
+      {
+        heading: 'What I imagined',
+        bullets: [
+          'A place to describe the music in natural language.',
+          'Song recommendations based on that description.',
+          'Short explanations of why a song might fit.',
+          'Follow-up suggestions to change or refine the results.',
+        ],
+      },
+      {
+        heading: 'The direction I chose',
+        paragraphs: [
+          'I chose conversational AI because it seemed like a flexible way for people to express combinations of musical preferences and refine them through follow-up prompts.',
+        ],
+      },
+      {
+        heading: 'Something I would like to explore further',
+        paragraphs: [
+          "I went directly towards the AI idea because of the flexibility I wanted. I haven't properly compared it with simpler alternatives such as combined mood tags or filters. I would like to investigate that before assuming AI is the best approach.",
+        ],
+      },
+    ],
+    notionNote: 'Dedicated Notion page for solution thinking notes (Notion URL pending upload).',
   },
   {
-    id: 'tradeoffs-reflection',
-    number: '08',
-    title: 'Trade-offs and Reflection',
-    shortDescription: 'Limitations, AI costs, privacy, and what I would investigate next.',
+    id: 'prototype-evaluation',
+    number: '06',
+    title: 'From concept to an experience worth testing',
+    shortDescription:
+      'The next step is to turn the idea into a small interactive experience and see how people respond to it.',
     tone: 'plum',
-    question:
-      'Where could an AI discovery assistant fail, become costly, or undermine listener trust?',
-    evidence:
-      'Reviewed AI inference feasibility, recommendation relevance risks, privacy expectations, and limitations of the three-interview sample.',
-    learned:
-      'LLMs add latency and per-query compute cost, while inaccurate "why this fits" explanations erode trust faster than a standard silent recommendation.',
-    decision:
-      'Recommended pairing lightweight intent parsing with existing audio-embedding retrieval, giving clear user control over mood prompt history, and validating demand with a broader listener sample.',
-    rationale:
-      'A human-centred music experience depends on fast playback, honest relevance, and minimal cognitive effort—not showcasing AI for its own sake.',
-    alternativesAndLimits:
-      'Next steps if taken forward: test low-fidelity prototype prompts with a larger, diverse listener cohort to challenge initial assumptions before engineering build-out.',
+    sections: [
+      {
+        heading: 'What I want to build',
+        bullets: [
+          'A conversational music discovery feature within a Spotify-inspired experience.',
+          'A prompt where listeners can describe the music they want.',
+          'Song suggestions with short explanations.',
+          'Follow-up prompts to refine the recommendations.',
+        ],
+      },
+      {
+        heading: 'What I want to find out',
+        bullets: [
+          'Does the experience understand what someone is trying to describe?',
+          'Does the listener find at least one song they actually want to play?',
+          'Can they easily refine the recommendations?',
+          'Does this feel easier than searching in the usual way?',
+        ],
+      },
+      {
+        heading: 'How I would measure it',
+        paragraphs: [
+          'My proposed primary metric is the percentage of assistant sessions in which at least one recommended song is played.',
+          'I would also look at saves, refinements and user feedback. Over time, I would want to understand whether people return to use the feature.',
+        ],
+      },
+      {
+        heading: "Things I don't want to overlook",
+        bullets: [
+          'The AI might understand the words but miss the feeling.',
+          'Recommendations might match the mood but still be too familiar.',
+          'Response time, AI costs and inconsistent results could affect the experience.',
+        ],
+      },
+    ],
+    notionNote: 'Planned work — prototype not yet built or tested. Dedicated Notion page (Notion URL pending upload).',
   },
 ];
 
+export type CuriosityCategory = 'Exploration' | 'Build' | 'Writing';
+
 export interface CuriosityItem {
   id: string;
-  category: 'Exploration' | 'Build' | 'Writing';
+  category: CuriosityCategory;
+  filterCategories: CuriosityCategory[];
   title: string;
   subtitle: string;
   summary: string;
@@ -220,6 +309,7 @@ export const CURIOSITY_ITEMS: CuriosityItem[] = [
   {
     id: 'lead-gen',
     category: 'Build',
+    filterCategories: ['Build'],
     title: 'AI Lead Generation & Outreach Automation Platform',
     subtitle: 'Google Apps Script · Google Sheets · Places API · Gmail API',
     summary:
@@ -240,52 +330,9 @@ export const CURIOSITY_ITEMS: CuriosityItem[] = [
     ],
   },
   {
-    id: 'habitmetric',
-    category: 'Build',
-    title: 'HabitMetric',
-    subtitle: 'Web Application · GitHub Pages',
-    summary:
-      'A clean habit-tracking project focused on straightforward daily check-ins and legible routine consistency without clutter.',
-    details: {
-      whatItDoes:
-        'Provides a lightweight browser-based habit tracker focused on low-friction daily logging and clear visibility over routine consistency.',
-      whatILearned:
-        'Practised scoping down to the essential daily check-in flow—keeping progress immediately readable without heavy onboarding or distracting gamification.',
-      considerations: [
-        'Zero-friction static deployment with direct browser access.',
-        'Focused interface prioritising daily clarity over feature bloat.',
-      ],
-    },
-    links: [
-      { label: 'GitHub', url: 'https://github.com/harshikagahlot/HabitMetric' },
-      { label: 'Live Site', url: 'https://harshikagahlot.github.io/HabitMetric/' },
-    ],
-  },
-  {
-    id: 'susword',
-    category: 'Build',
-    title: 'SusWord',
-    subtitle: 'React · TypeScript · Socket.IO · Node.js (3–8 Players)',
-    summary:
-      'A real-time multiplayer word game supporting 3 to 8 players across synchronised game rooms.',
-    details: {
-      whatItDoes:
-        'Lets 3–8 participants join shared multiplayer word-game rooms in real time with synchronised rounds and turn state.',
-      whatILearned:
-        'Explored server-authoritative WebSocket room state across 3–8 concurrent players, edge-case handling on disconnects, and fast room-entry UX.',
-      considerations: [
-        'Socket.IO room synchronisation keeping all 3–8 clients consistent.',
-        'Low-friction room join flow designed for quick group sessions.',
-      ],
-    },
-    links: [
-      { label: 'GitHub', url: 'https://github.com/harshikagahlot/SusWord' },
-      { label: 'Live Game', url: 'https://sus-word.vercel.app/' },
-    ],
-  },
-  {
     id: 'product-perspective',
     category: 'Exploration',
+    filterCategories: ['Exploration', 'Writing'],
     title: 'Product & Perspective — Teardowns & Analyses',
     subtitle: 'Spotify · Airbnb · boAt / Boult / Noise',
     summary:
@@ -306,6 +353,7 @@ export const CURIOSITY_ITEMS: CuriosityItem[] = [
   {
     id: 'dev-community',
     category: 'Writing',
+    filterCategories: ['Writing'],
     title: 'DEV Community — Technical & Build Writing',
     subtitle: 'Learning and writing in public',
     summary:
@@ -321,6 +369,52 @@ export const CURIOSITY_ITEMS: CuriosityItem[] = [
     },
     links: [
       { label: 'DEV Profile', url: 'https://dev.to/harshika_gahlot_06a853c7e' },
+    ],
+  },
+  {
+    id: 'susword',
+    category: 'Build',
+    filterCategories: ['Build'],
+    title: 'SusWord',
+    subtitle: 'React · TypeScript · Socket.IO · Node.js (3–8 Players)',
+    summary:
+      'A real-time multiplayer word game supporting 3 to 8 players across synchronised game rooms.',
+    details: {
+      whatItDoes:
+        'Lets 3–8 participants join shared multiplayer word-game rooms in real time with synchronised rounds and turn state.',
+      whatILearned:
+        'Explored server-authoritative WebSocket room state across 3–8 concurrent players, edge-case handling on disconnects, and fast room-entry UX.',
+      considerations: [
+        'Socket.IO room synchronisation keeping all 3–8 clients consistent.',
+        'Low-friction room join flow designed for quick group sessions.',
+      ],
+    },
+    links: [
+      { label: 'GitHub', url: 'https://github.com/harshikagahlot/SusWord' },
+      { label: 'Live Game', url: 'https://sus-word.vercel.app/' },
+    ],
+  },
+  {
+    id: 'habitmetric',
+    category: 'Build',
+    filterCategories: ['Build'],
+    title: 'HabitMetric',
+    subtitle: 'Web Application · GitHub Pages',
+    summary:
+      'A clean habit-tracking project focused on straightforward daily check-ins and legible routine consistency without clutter.',
+    details: {
+      whatItDoes:
+        'Provides a lightweight browser-based habit tracker focused on low-friction daily logging and clear visibility over routine consistency.',
+      whatILearned:
+        'Practised scoping down to the essential daily check-in flow—keeping progress immediately readable without heavy onboarding or distracting gamification.',
+      considerations: [
+        'Zero-friction static deployment with direct browser access.',
+        'Focused interface prioritising daily clarity over feature bloat.',
+      ],
+    },
+    links: [
+      { label: 'GitHub', url: 'https://github.com/harshikagahlot/HabitMetric' },
+      { label: 'Live Site', url: 'https://harshikagahlot.github.io/HabitMetric/' },
     ],
   },
 ];

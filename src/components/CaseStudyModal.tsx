@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { ArrowLeft, ArrowRight, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, FileText, X } from 'lucide-react';
 import type { SpotifyCardDetail } from '../data/portfolioData';
 
 interface CaseStudyModalProps {
@@ -32,15 +32,6 @@ export function CaseStudyModal({
   }, [card, onClose, onSelectOffset]);
 
   if (!card) return null;
-
-  const blocks = [
-    { label: 'What question was I trying to answer?', text: card.question },
-    { label: 'What evidence did I collect?', text: card.evidence },
-    { label: 'What did I learn?', text: card.learned },
-    { label: 'What did I decide?', text: card.decision },
-    { label: 'Why did I make that decision?', text: card.rationale },
-    { label: 'Alternatives & limitations considered', text: card.alternativesAndLimits },
-  ];
 
   return (
     <div
@@ -95,45 +86,62 @@ export function CaseStudyModal({
             >
               {card.title}
             </h3>
+            <p className="mt-2 text-sm leading-relaxed text-[#595463]">
+              {card.shortDescription}
+            </p>
           </div>
 
           <div className="divide-y divide-[#E6E3EC] border-t border-[#E6E3EC]">
-            {blocks.map((block) => (
-              <div key={block.label} className="py-4 space-y-1.5">
+            {card.sections.map((section) => (
+              <div key={section.heading} className="py-4 space-y-2">
                 <h4 className="text-xs font-semibold text-[#3B1954] uppercase tracking-wider">
-                  {block.label}
+                  {section.heading}
                 </h4>
-                <p className="text-[15px] leading-[1.7] text-[#1A181F]">
-                  {block.text}
-                </p>
+
+                {section.paragraphs?.map((paragraph, idx) => (
+                  <p key={idx} className="text-[15px] leading-[1.7] text-[#1A181F]">
+                    {paragraph}
+                  </p>
+                ))}
+
+                {section.bullets && section.bullets.length > 0 && (
+                  <ul className="space-y-1.5 text-[15px] leading-[1.7] text-[#1A181F]">
+                    {section.bullets.map((bullet, idx) => (
+                      <li key={idx} className="flex items-start gap-2.5">
+                        <span
+                          aria-hidden="true"
+                          className="text-[#7348A8] font-semibold mt-0.5 shrink-0"
+                        >
+                          —
+                        </span>
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
             ))}
           </div>
 
-          {card.journeySteps && (
-            <div className="bg-[#F6F2FB] border border-[#EBE3F7] rounded-xl p-5 space-y-3">
-              <p className="text-xs font-semibold text-[#3B1954] uppercase tracking-wider">
-                Proposed AI Discovery Assistant Flow (Hypothesis)
-              </p>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                {card.journeySteps.map((step) => (
-                  <div
-                    key={step.step}
-                    className="bg-white border border-[#E6E3EC] rounded-lg p-3.5 space-y-1"
-                  >
-                    <p className="text-xs font-semibold text-[#3B1954]">{step.step}</p>
-                    <p className="text-xs text-[#595463] leading-relaxed">{step.detail}</p>
-                  </div>
-                ))}
-              </div>
+          {/* Dedicated Notion Link / Slot */}
+          <div className="bg-[#F6F2FB] border border-[#EBE3F7] rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-start gap-2.5 text-xs text-[#595463] leading-relaxed">
+              <FileText className="w-4 h-4 text-[#3B1954] shrink-0 mt-0.5" aria-hidden="true" />
+              <span>{card.notionNote}</span>
             </div>
-          )}
 
-          {card.honestyNote && (
-            <p className="pt-3 border-t border-[#E6E3EC] text-xs text-[#595463] leading-relaxed">
-              {card.honestyNote}
-            </p>
-          )}
+            {card.notionUrl && (
+              <a
+                href={card.notionUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#3B1954] text-white text-xs font-medium hover:bg-[#2A103D] transition-colors shrink-0"
+              >
+                <span>Open Notion Notes</span>
+                <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </a>
+            )}
+          </div>
         </div>
 
         {/* Footer Controls */}

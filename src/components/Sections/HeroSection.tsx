@@ -181,7 +181,7 @@ export function HeroSection({ onOpenResume }: HeroSectionProps) {
                 </div>
               </motion.div>
 
-              {/* Concise 5-line About paragraph revealed quickly beside Name */}
+              {/* Concise About paragraph revealed quickly beside Name */}
               {animateDesktop && (
                 <motion.div
                   style={{ opacity: aboutOpacity, y: aboutY }}
@@ -192,7 +192,7 @@ export function HeroSection({ onOpenResume }: HeroSectionProps) {
                       About
                     </p>
                     <p className="text-[15px] leading-[1.68] text-[#1A181F]">
-                      I&rsquo;m a final-semester BTech CSE/IT student seeking entry-level APM or Product Management internship roles. Curious about why users hesitate and where products lose trust, I combine exploratory research, product teardowns, and software building—alongside brief startup exposure at EASTEAM—to connect user needs, technology, and business trade-offs.
+                      I&rsquo;m a final-semester BTech CSE/IT student exploring early-career opportunities in Product Management. I&rsquo;m naturally curious about why people use products, where they struggle, and what makes an experience better. I explore these questions through user research, product teardowns, writing, and building software. With a technical background and some startup experience at EASTEAM, I&rsquo;m interested in understanding how user needs, technology, and business decisions come together to shape products.
                     </p>
                   </div>
                 </motion.div>
@@ -209,7 +209,7 @@ export function HeroSection({ onOpenResume }: HeroSectionProps) {
               About
             </p>
             <p className="text-sm sm:text-[15px] leading-[1.68] text-[#1A181F]">
-              I&rsquo;m a final-semester BTech CSE/IT student seeking entry-level APM or Product Management internship roles. Curious about why users hesitate and where products lose trust, I combine exploratory research, product teardowns, and software building—alongside brief startup exposure at EASTEAM—to connect user needs, technology, and business trade-offs.
+              I&rsquo;m a final-semester BTech CSE/IT student exploring early-career opportunities in Product Management. I&rsquo;m naturally curious about why people use products, where they struggle, and what makes an experience better. I explore these questions through user research, product teardowns, writing, and building software. With a technical background and some startup experience at EASTEAM, I&rsquo;m interested in understanding how user needs, technology, and business decisions come together to shape products.
             </p>
           </div>
         </div>

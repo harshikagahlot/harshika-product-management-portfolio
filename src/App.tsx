@@ -4,6 +4,7 @@ import { ResumeModal } from './components/ResumeModal';
 import { HeroSection } from './components/Sections/HeroSection';
 import { WorkSection } from './components/Sections/WorkSection';
 import { CuriositySection } from './components/Sections/CuriositySection';
+import { ExperienceSection } from './components/Sections/ExperienceSection';
 import { ContactSection } from './components/Sections/ContactSection';
 
 export default function App() {
@@ -74,6 +75,7 @@ export default function App() {
         <HeroSection onOpenResume={() => setResumeModalOpen(true)} />
         <WorkSection />
         <CuriositySection />
+        <ExperienceSection />
       </main>
 
       <ContactSection onOpenResume={() => setResumeModalOpen(true)} />

@@ -92,7 +92,7 @@ export function CuriositySection() {
   const visibleItems =
     filter === 'All'
       ? CURIOSITY_ITEMS
-      : CURIOSITY_ITEMS.filter((item) => item.category === filter);
+      : CURIOSITY_ITEMS.filter((item) => item.filterCategories.includes(filter));
 
   return (
     <section
@@ -117,7 +117,7 @@ export function CuriositySection() {
             </h2>
 
             <p className="text-[15px] leading-[1.7] text-[#595463] max-w-lg">
-              How my curiosity translates into real output—from software builds and product teardowns to writing in public. Scroll through the stack on the right, open any card for build notes, or jump straight to the live links.
+              I&rsquo;m curious about how products work, why people use them, and where their experiences can be improved. I explore these questions through product analysis, independent projects, and writing—turning observations into ideas, experiments, and things I can build.
             </p>
 
             <div

@@ -81,7 +81,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
               <div className="py-3 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4">
                 <dt className="text-[#595463]">Flagship Case Study</dt>
                 <dd className="sm:col-span-2 text-[#1A181F]">
-                  Independent Spotify Music-Discovery Product Case Study (Research, Competitive Analysis, PRD, MVP, Metrics, AI Risks)
+                  Independent Spotify Music-Discovery Product Case Study (User Research, Problem Exploration, Competitive Investigation, Solution Thinking &amp; Prototype Plan)
                 </dd>
               </div>
               <div className="py-3 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4">

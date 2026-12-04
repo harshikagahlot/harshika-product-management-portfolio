@@ -3,6 +3,9 @@ import { motion, useReducedMotion } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
 import {
   SPOTIFY_PROBLEM_STATEMENT,
+  SPOTIFY_SUPPORTING_TEXT,
+  SPOTIFY_HYPOTHESIS,
+  SPOTIFY_PRIMARY_METRIC,
   SPOTIFY_CASE_CARDS,
   type SpotifyCardDetail,
 } from '../../data/portfolioData';
@@ -120,7 +123,7 @@ export function WorkSection() {
             </h2>
 
             <p className="text-[15px] leading-[1.7] text-[#595463]">
-              An independent product study (not professional work for Spotify) based on three exploratory user interviews examining why mood-based discovery stalls when listeners want unfamiliar songs.
+              {SPOTIFY_SUPPORTING_TEXT}
             </p>
 
             <div className="pt-5 border-t border-[#E6E3EC] space-y-4">
@@ -129,7 +132,7 @@ export function WorkSection() {
                   Proposed Hypothesis
                 </p>
                 <p className="mt-1 text-sm leading-relaxed text-[#1A181F]">
-                  An optional AI music discovery assistant combining natural-language mood input, brief fit explanations, and one-step queue refinement.
+                  {SPOTIFY_HYPOTHESIS}
                 </p>
               </div>
 
@@ -138,13 +141,13 @@ export function WorkSection() {
                   Primary Evaluation Metric
                 </p>
                 <p className="mt-1 text-sm leading-relaxed text-[#595463]">
-                  Percentage of assistant sessions in which at least one recommended song is played.
+                  {SPOTIFY_PRIMARY_METRIC}
                 </p>
               </div>
             </div>
 
             <p className="text-xs text-[#595463] pt-1">
-              Scroll to stack through all 8 stages on the right, or click any card to read in full.
+              Scroll to stack through all {SPOTIFY_CASE_CARDS.length} stages on the right, or click any card to read in full.
             </p>
           </div>
 
@@ -177,7 +180,7 @@ export function WorkSection() {
                       <span
                         className={`text-xs font-semibold tabular-nums tracking-wider ${style.number}`}
                       >
-                        {card.number} / 08
+                        {card.number} / {String(SPOTIFY_CASE_CARDS.length).padStart(2, '0')}
                       </span>
                       <span
                         aria-hidden="true"
@@ -193,7 +196,7 @@ export function WorkSection() {
                       >
                         {card.title}
                       </h3>
-                      <p className={`text-sm leading-relaxed line-clamp-2 ${style.desc}`}>
+                      <p className={`text-sm leading-relaxed line-clamp-3 ${style.desc}`}>
                         {card.shortDescription}
                       </p>
                     </div>
