@@ -12,9 +12,12 @@ export const NAV_ITEMS: NavItem[] = [
 ];
 
 export const EXTERNAL_LINKS = {
+  email: 'harshikagahlot01@gmail.com',
   github: 'https://github.com/harshikagahlot',
   productBlog: 'https://productandperspective.blogspot.com/',
   devCommunity: 'https://dev.to/harshika_gahlot_06a853c7e',
+  // Paste your Google Drive resume link here once ready (e.g. 'https://drive.google.com/...')
+  resumeUrl: '',
 };
 
 export const SPOTIFY_PROBLEM_STATEMENT =

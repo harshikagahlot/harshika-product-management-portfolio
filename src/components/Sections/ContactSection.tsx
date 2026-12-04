@@ -1,17 +1,15 @@
 import { ArrowUpRight } from 'lucide-react';
 import { EXTERNAL_LINKS, NAV_ITEMS } from '../../data/portfolioData';
 
-interface ContactSectionProps {
-  onOpenResume: () => void;
-}
-
-export function ContactSection({ onOpenResume }: ContactSectionProps) {
+export function ContactSection() {
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   };
+
+  const hasResumeUrl = Boolean(EXTERNAL_LINKS.resumeUrl);
 
   return (
     <footer
@@ -32,7 +30,7 @@ export function ContactSection({ onOpenResume }: ContactSectionProps) {
           </h2>
         </div>
 
-        {/* Two-column Deep Plum Footer inspired by reference */}
+        {/* Two-column Deep Plum Footer */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16 pb-14 border-b border-[#593275]">
           {/* Column 1: GET IN TOUCH */}
           <div>
@@ -42,7 +40,12 @@ export function ContactSection({ onOpenResume }: ContactSectionProps) {
             <ul className="mt-5 space-y-3.5 text-sm">
               <li className="text-[#EBE3F7]">
                 <span className="text-white font-medium">Email:</span>{' '}
-                <span>Email address placeholder — awaiting final address</span>
+                <a
+                  href={`mailto:${EXTERNAL_LINKS.email}`}
+                  className="text-[#EBE3F7] hover:text-white hover:underline underline-offset-4 transition-colors"
+                >
+                  {EXTERNAL_LINKS.email}
+                </a>
               </li>
               <li>
                 <a
@@ -101,14 +104,27 @@ export function ContactSection({ onOpenResume }: ContactSectionProps) {
                 </li>
               ))}
               <li>
-                <button
-                  type="button"
-                  onClick={onOpenResume}
-                  className="inline-flex items-center gap-1.5 text-white font-medium hover:text-[#EBE3F7] hover:underline underline-offset-4 transition-colors cursor-pointer"
-                >
-                  <span>Resume</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                </button>
+                {hasResumeUrl ? (
+                  <a
+                    href={EXTERNAL_LINKS.resumeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-white font-medium hover:text-[#EBE3F7] hover:underline underline-offset-4 transition-colors"
+                  >
+                    <span>Resume</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    title="Resume link will be added soon"
+                    aria-label="Resume"
+                    className="inline-flex items-center gap-1.5 text-white font-medium hover:text-[#EBE3F7] hover:underline underline-offset-4 transition-colors cursor-pointer"
+                  >
+                    <span>Resume</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </button>
+                )}
               </li>
             </ul>
           </div>

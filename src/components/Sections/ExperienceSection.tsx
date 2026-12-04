@@ -48,7 +48,7 @@ export function ExperienceSection() {
           <div className="lg:col-span-7">
             <article className="rounded-2xl bg-[#F6F2FB] border border-[#E6E3EC] p-6 sm:p-8 shadow-[0_14px_32px_-24px_rgba(26,24,31,0.18)] space-y-5">
               <div className="flex flex-wrap items-baseline justify-between gap-2 pb-4 border-b border-[#E6E3EC]">
-                <h3 className="font-heading font-semibold text-xl text-[#1A181F]">
+                <h3 className="font-heading font-semibold text-lg text-[#1A181F]">
                   EASTEAM — US-based Startup Internship
                 </h3>
                 <p className="text-xs font-semibold text-[#7348A8] uppercase tracking-wider">
@@ -101,7 +101,7 @@ export function ExperienceSection() {
               <h4 className="font-heading font-semibold text-lg text-[#1A181F]">
                 One last thing before you go&hellip;
               </h4>
-              <p className="mt-2 text-sm leading-relaxed text-[#595463]">
+              <p className="mt-2 text-sm leading-[1.65] text-[#595463]">
                 If you&rsquo;ve made it this far, could you spare one more minute for a note from me?
               </p>
               <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#3B1954]">

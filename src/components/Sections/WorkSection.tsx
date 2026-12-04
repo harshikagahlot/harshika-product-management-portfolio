@@ -105,24 +105,24 @@ export function WorkSection() {
     <section
       id="work"
       aria-labelledby="work-statement-heading"
-      className="bg-white py-20 sm:py-28 border-b border-[#E6E3EC]"
+      className="bg-white py-24 sm:py-32 lg:py-36 border-b border-[#E6E3EC]"
     >
       <div className="max-w-[1320px] mx-auto px-6 sm:px-10 lg:px-14">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-start">
           {/* Left Sticky Column: Problem Statement & Core Product Thinking */}
-          <div className="lg:col-span-6 lg:sticky lg:top-28 space-y-6">
+          <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-6 max-w-[460px]">
             <p className="text-xs font-semibold text-[#7348A8] uppercase tracking-wider">
               Independent Case Study · Spotify
             </p>
 
             <h2
               id="work-statement-heading"
-              className="font-heading font-bold text-2xl sm:text-3xl lg:text-[2.1rem] leading-[1.22] tracking-[-0.02em] text-[#1A181F]"
+              className="font-heading font-bold text-2xl sm:text-[1.75rem] lg:text-[1.95rem] leading-[1.26] tracking-[-0.02em] text-[#1A181F]"
             >
               &ldquo;{SPOTIFY_PROBLEM_STATEMENT}&rdquo;
             </h2>
 
-            <p className="text-[15px] leading-[1.7] text-[#595463]">
+            <p className="text-[15px] leading-[1.75] text-[#595463]">
               {SPOTIFY_SUPPORTING_TEXT}
             </p>
 
@@ -131,7 +131,7 @@ export function WorkSection() {
                 <p className="text-xs font-semibold text-[#3B1954] uppercase tracking-wider">
                   Proposed Hypothesis
                 </p>
-                <p className="mt-1 text-sm leading-relaxed text-[#1A181F]">
+                <p className="mt-1.5 text-sm leading-[1.7] text-[#1A181F]">
                   {SPOTIFY_HYPOTHESIS}
                 </p>
               </div>
@@ -140,7 +140,7 @@ export function WorkSection() {
                 <p className="text-xs font-semibold text-[#3B1954] uppercase tracking-wider">
                   Primary Evaluation Metric
                 </p>
-                <p className="mt-1 text-sm leading-relaxed text-[#595463]">
+                <p className="mt-1.5 text-sm leading-[1.7] text-[#595463]">
                   {SPOTIFY_PRIMARY_METRIC}
                 </p>
               </div>
@@ -151,30 +151,36 @@ export function WorkSection() {
             </p>
           </div>
 
-          {/* Right Column: Single Straight Vertical Line of Uniform Cards Stacking Above One Another */}
-          <div className="lg:col-span-6 flex flex-col items-start lg:items-end space-y-6 lg:space-y-8 lg:pb-16">
+          {/* Right Column: Slimmer Uniform Cards Stacked at Alternating Left/Right Angles */}
+          <div className="lg:col-span-6 lg:col-start-7 flex flex-col items-start lg:items-end space-y-8 lg:space-y-12 lg:pr-4 lg:pb-20">
             {SPOTIFY_CASE_CARDS.map((card, idx) => {
               const style = getCardStyle(card.tone);
               const stickyClass = isDesktop ? `lg:sticky ${STICKY_TOPS[idx]}` : '';
               const zClass = Z_INDICES[idx];
+              const tiltDeg = idx % 2 === 0 ? -1.5 : 1.5;
 
               return (
                 <div
                   key={card.id}
-                  className={`w-full max-w-[500px] ${stickyClass} ${zClass}`}
+                  className={`w-full max-w-[420px] ${stickyClass} ${zClass}`}
                 >
                   <motion.button
                     type="button"
                     onClick={() => setSelectedCardId(card.id)}
                     initial={
-                      prefersReducedMotion ? false : { opacity: 0, y: 20 }
+                      prefersReducedMotion
+                        ? { rotate: tiltDeg }
+                        : { opacity: 0, y: 18, rotate: tiltDeg }
                     }
                     whileInView={
-                      prefersReducedMotion ? undefined : { opacity: 1, y: 0 }
+                      prefersReducedMotion
+                        ? { rotate: tiltDeg }
+                        : { opacity: 1, y: 0, rotate: tiltDeg }
                     }
+                    whileHover={prefersReducedMotion ? undefined : { y: -4 }}
                     viewport={{ once: true, amount: 0.25 }}
                     transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
-                    className={`group w-full min-h-[208px] sm:h-[224px] text-left rounded-2xl border p-6 sm:p-7 flex flex-col justify-between transition-transform duration-200 cursor-pointer hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B1954] ${style.container}`}
+                    className={`group w-full min-h-[172px] sm:h-[184px] text-left rounded-2xl border p-4 sm:px-5 sm:py-4 flex flex-col justify-between cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B1954] ${style.container}`}
                   >
                     <div className="flex items-center justify-between w-full">
                       <span
@@ -184,19 +190,19 @@ export function WorkSection() {
                       </span>
                       <span
                         aria-hidden="true"
-                        className={`w-9 h-9 rounded-full flex items-center justify-center transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${style.iconWrap}`}
+                        className={`w-8 h-8 rounded-full flex items-center justify-center transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${style.iconWrap}`}
                       >
-                        <ArrowUpRight className="w-4 h-4" />
+                        <ArrowUpRight className="w-3.5 h-3.5" />
                       </span>
                     </div>
 
-                    <div className="space-y-2">
+                    <div className="space-y-1.5">
                       <h3
-                        className={`font-heading font-semibold text-xl leading-snug ${style.title}`}
+                        className={`font-heading font-semibold text-[17px] sm:text-lg leading-snug ${style.title}`}
                       >
                         {card.title}
                       </h3>
-                      <p className={`text-sm leading-relaxed line-clamp-3 ${style.desc}`}>
+                      <p className={`text-[13px] leading-[1.55] line-clamp-3 ${style.desc}`}>
                         {card.shortDescription}
                       </p>
                     </div>

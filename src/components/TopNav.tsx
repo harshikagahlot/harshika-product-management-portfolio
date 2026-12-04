@@ -6,14 +6,13 @@ import {
   useReducedMotion,
 } from 'motion/react';
 import { Menu, X } from 'lucide-react';
-import { NAV_ITEMS } from '../data/portfolioData';
+import { EXTERNAL_LINKS, NAV_ITEMS } from '../data/portfolioData';
 
 interface TopNavProps {
   activeSection: string;
   mobileMenuOpen: boolean;
   onToggleMobileMenu: () => void;
   onCloseMobileMenu: () => void;
-  onOpenResume: () => void;
 }
 
 export function TopNav({
@@ -21,15 +20,16 @@ export function TopNav({
   mobileMenuOpen,
   onToggleMobileMenu,
   onCloseMobileMenu,
-  onOpenResume,
 }: TopNavProps) {
   const prefersReducedMotion = useReducedMotion();
   const { scrollY } = useScroll();
   const [isScrolled, setIsScrolled] = useState(false);
+  const [identityVisible, setIdentityVisible] = useState(false);
 
   useEffect(() => {
     const unsubscribe = scrollY.on('change', (latest) => {
       setIsScrolled(latest > 120);
+      setIdentityVisible(latest > 195);
     });
     return () => unsubscribe();
   }, [scrollY]);
@@ -37,9 +37,11 @@ export function TopNav({
   const rightSpacerGrow = useTransform(scrollY, [0, 220], [1, 0]);
   const navGap = useTransform(scrollY, [0, 220], [36, 24]);
   const barHeight = useTransform(scrollY, [0, 220], [84, 62]);
-  // Appears seamlessly right as the Hero portrait reaches the top-left corner
-  const profileOpacity = useTransform(scrollY, [170, 260], [0, 1]);
-  const profileScale = useTransform(scrollY, [170, 260], [0.85, 1]);
+  // Appears cleanly right as the large Hero name completes its glide to the top-left corner
+  const identityOpacity = useTransform(scrollY, [195, 255], [0, 1]);
+  const identityY = useTransform(scrollY, [195, 255], [4, 0]);
+
+  const hasResumeUrl = Boolean(EXTERNAL_LINKS.resumeUrl);
 
   const handleNavClick = (id: string) => {
     onCloseMobileMenu();
@@ -48,6 +50,13 @@ export function TopNav({
       element.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   };
+
+  const desktopResumeClass = `rounded-full border border-[#9B72CF]/60 bg-white text-[#3B1954] font-medium hover:bg-[#3B1954] hover:text-white hover:border-[#3B1954] transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B1954] inline-flex items-center ${
+    isScrolled ? 'px-4 py-1 text-xs' : 'px-5 py-1.5 text-[13px]'
+  }`;
+
+  const mobileHeaderResumeClass =
+    'px-3.5 py-1.5 rounded-full text-xs font-medium text-[#3B1954] border border-[#9B72CF]/60 bg-white hover:bg-[#3B1954] hover:text-white transition-colors whitespace-nowrap min-h-[38px] cursor-pointer inline-flex items-center';
 
   return (
     <>
@@ -61,15 +70,15 @@ export function TopNav({
             : 'bg-white/80 backdrop-blur-xs border-b border-transparent'
         } ${prefersReducedMotion ? 'h-16' : ''}`}
       >
-        <div className="w-full max-w-[1360px] mx-auto px-8 xl:px-12 flex items-center">
-          {/* Top-Left Fixed Circular Profile Mark */}
+        <div className="relative w-full max-w-[1360px] mx-auto px-8 xl:px-12 flex items-center">
+          {/* Top-Left Full Name Identity (replaces circular HG logo) */}
           <motion.div
             style={
               prefersReducedMotion
                 ? { opacity: isScrolled ? 1 : 0 }
-                : { opacity: profileOpacity, scale: profileScale }
+                : { opacity: identityOpacity, y: identityY }
             }
-            className="shrink-0"
+            className="lg:absolute lg:left-8 xl:left-12 shrink-0"
           >
             <a
               href="#home"
@@ -77,15 +86,13 @@ export function TopNav({
                 e.preventDefault();
                 handleNavClick('home');
               }}
-              tabIndex={isScrolled ? 0 : -1}
-              aria-hidden={!isScrolled}
+              tabIndex={identityVisible ? 0 : -1}
+              aria-hidden={!identityVisible}
               title="Harshika Gahlot — Back to top"
               aria-label="Harshika Gahlot — Back to top"
-              className="group flex items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3B1954]"
+              className="font-heading font-bold text-base tracking-[-0.02em] text-[#3B1954] hover:text-[#2A103D] transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3B1954]"
             >
-              <span className="w-9 h-9 rounded-full bg-[#EBE3F7] border border-[#9B72CF]/60 flex items-center justify-center text-xs font-heading font-bold tracking-tight text-[#3B1954] group-hover:bg-[#3B1954] group-hover:text-white transition-colors shrink-0">
-                HG
-              </span>
+              Harshika Gahlot
             </a>
           </motion.div>
 
@@ -133,15 +140,25 @@ export function TopNav({
 
               {/* Outlined Resume Action */}
               <li className="shrink-0">
-                <button
-                  type="button"
-                  onClick={onOpenResume}
-                  className={`rounded-full border border-[#9B72CF]/60 bg-white text-[#3B1954] font-medium hover:bg-[#3B1954] hover:text-white hover:border-[#3B1954] transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B1954] ${
-                    isScrolled ? 'px-4 py-1 text-xs' : 'px-5 py-1.5 text-[13px]'
-                  }`}
-                >
-                  Resume
-                </button>
+                {hasResumeUrl ? (
+                  <a
+                    href={EXTERNAL_LINKS.resumeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={desktopResumeClass}
+                  >
+                    Resume
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    title="Resume link will be added soon"
+                    aria-label="Resume"
+                    className={desktopResumeClass}
+                  >
+                    Resume
+                  </button>
+                )}
               </li>
             </motion.ul>
           </nav>
@@ -166,28 +183,35 @@ export function TopNav({
             e.preventDefault();
             handleNavClick('home');
           }}
-          className="flex items-center gap-2.5 shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B1954]"
+          tabIndex={isScrolled ? 0 : -1}
+          aria-hidden={!isScrolled}
+          className={`font-heading font-semibold text-sm text-[#3B1954] whitespace-nowrap transition-opacity duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B1954] ${
+            isScrolled ? 'opacity-100' : 'opacity-0 pointer-events-none'
+          }`}
         >
-          <span
-            className={`w-7 h-7 rounded-full bg-[#EBE3F7] border border-[#9B72CF]/50 flex items-center justify-center text-[11px] font-heading font-bold text-[#3B1954] transition-opacity duration-200 ${
-              isScrolled ? 'opacity-100' : 'opacity-85'
-            }`}
-          >
-            HG
-          </span>
-          <span className="font-heading font-semibold text-sm text-[#1A181F] whitespace-nowrap">
-            Harshika Gahlot
-          </span>
+          Harshika Gahlot
         </a>
 
         <div className="flex items-center gap-2 shrink-0">
-          <button
-            type="button"
-            onClick={onOpenResume}
-            className="px-3.5 py-1.5 rounded-full text-xs font-medium text-[#3B1954] border border-[#9B72CF]/60 bg-white hover:bg-[#3B1954] hover:text-white transition-colors whitespace-nowrap min-h-[38px] cursor-pointer"
-          >
-            Resume
-          </button>
+          {hasResumeUrl ? (
+            <a
+              href={EXTERNAL_LINKS.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={mobileHeaderResumeClass}
+            >
+              Resume
+            </a>
+          ) : (
+            <button
+              type="button"
+              title="Resume link will be added soon"
+              aria-label="Resume"
+              className={mobileHeaderResumeClass}
+            >
+              Resume
+            </button>
+          )}
           <button
             type="button"
             onClick={onToggleMobileMenu}
@@ -238,16 +262,26 @@ export function TopNav({
           </nav>
 
           <div className="mt-6 pt-6 border-t border-[#E6E3EC]">
-            <button
-              type="button"
-              onClick={() => {
-                onCloseMobileMenu();
-                onOpenResume();
-              }}
-              className="w-full py-3 rounded-full bg-[#3B1954] text-white text-sm font-medium min-h-[44px] cursor-pointer"
-            >
-              View Resume (Placeholder)
-            </button>
+            {hasResumeUrl ? (
+              <a
+                href={EXTERNAL_LINKS.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={onCloseMobileMenu}
+                className="w-full py-3 rounded-full bg-[#3B1954] text-white text-sm font-medium min-h-[44px] flex items-center justify-center"
+              >
+                Resume
+              </a>
+            ) : (
+              <button
+                type="button"
+                title="Resume link will be added soon"
+                onClick={onCloseMobileMenu}
+                className="w-full py-3 rounded-full bg-[#3B1954] text-white text-sm font-medium min-h-[44px] cursor-pointer"
+              >
+                Resume
+              </button>
+            )}
           </div>
         </div>
       )}

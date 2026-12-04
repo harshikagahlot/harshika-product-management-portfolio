@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { TopNav } from './components/TopNav';
-import { ResumeModal } from './components/ResumeModal';
 import { HeroSection } from './components/Sections/HeroSection';
 import { WorkSection } from './components/Sections/WorkSection';
 import { CuriositySection } from './components/Sections/CuriositySection';
@@ -10,7 +9,6 @@ import { ContactSection } from './components/Sections/ContactSection';
 export default function App() {
   const [activeSection, setActiveSection] = useState<string>('home');
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
-  const [resumeModalOpen, setResumeModalOpen] = useState<boolean>(false);
 
   useEffect(() => {
     const updateActiveByScroll = () => {
@@ -37,7 +35,7 @@ export default function App() {
       } else if (workEl && probe >= workEl.offsetTop) {
         setActiveSection('work');
       } else if (homeEl && scrollY >= homeEl.offsetHeight * 0.14) {
-        // Inside #home once the concise About text appears beside HARSHIKA GAHLOT
+        // Inside #home once the About text appears beside HARSHIKA GAHLOT
         setActiveSection('about');
       } else {
         setActiveSection('home');
@@ -68,22 +66,16 @@ export default function App() {
         mobileMenuOpen={mobileMenuOpen}
         onToggleMobileMenu={() => setMobileMenuOpen((prev) => !prev)}
         onCloseMobileMenu={() => setMobileMenuOpen(false)}
-        onOpenResume={() => setResumeModalOpen(true)}
       />
 
       <main id="main-content">
-        <HeroSection onOpenResume={() => setResumeModalOpen(true)} />
+        <HeroSection />
         <WorkSection />
         <CuriositySection />
         <ExperienceSection />
       </main>
 
-      <ContactSection onOpenResume={() => setResumeModalOpen(true)} />
-
-      <ResumeModal
-        isOpen={resumeModalOpen}
-        onClose={() => setResumeModalOpen(false)}
-      />
+      <ContactSection />
     </div>
   );
 }
